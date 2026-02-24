@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC Milan | Official Fan Site</title>
+    <link rel="shortcut icon" href="foot-ball.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --milan-red: #C0122C;
+            --milan-black: #000000;
+            --milan-white: #ffffff;
+            --milan-gray: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--milan-white);
+            color: var(--milan-black);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .nav-link {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: var(--milan-black) !important;
+            border-bottom: 4px solid var(--milan-red);
+            padding: 1rem 0;
+        }
+        .nav-link {
+            color: var(--milan-white) !important;
+            font-size: 1.1rem;
+            margin: 0 12px;
+            transition: 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--milan-red) !important;
+        }
+        .btn-milan {
+            background-color: var(--milan-red);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 0;
+            font-weight: bold;
+        }
+
+        
+        .carousel-item { height: 75vh; min-height: 450px; }
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            filter: brightness(60%);
+            object-position: center;
+        }
+        .carousel-caption {
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-left: 8px solid var(--milan-red);
+            text-align: left;
+            bottom: 20%;
+        }
+
+
+        .section-padding { padding: 80px 0; }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            border-bottom: 3px solid var(--milan-red);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        
+        .milan-card {
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            background: #fff;
+        }
+        .milan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(192, 12, 44, 0.2);
+        }
+        .player-badge {
+            background: var(--milan-red);
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+        }
+        .card-img-top {
+            height: 350px;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+       
+        .accordion-button:not(.collapsed) {
+            background-color: var(--milan-red);
+            color: white;
+        }
+
+      
+        .contact-box {
+            background: var(--milan-black);
+            color: white;
+            padding: 40px;
+            height: 100%;
+        }
+        .map-container {
+            height: 100%;
+            min-height: 450px;
+            width: 100%;
+            filter: grayscale(100%) invert(90%) contrast(90%);
+        }
+
+      
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--milan-red);
+            color: white;
+            border-radius: 50%;
+            margin: 10px;
+            font-size: 1.5rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .social-link:hover {
+            background: white;
+            color: var(--milan-red);
+            transform: scale(1.1);
+        }
+
+        footer {
+            background: #111;
+            color: #777;
+            padding: 40px 0;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" alt="Milan Logo" width="50">
+                <span class="ms-3 fs-3 fw-bold">AC MILAN <span class="text-danger">FAN</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Ana Səhifə</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#legends">Efsanələr</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">İlk 11</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#address">Ünvan</a></li>
+                    <li class="nav-item"><a class="nav-link btn-milan ms-lg-3" href="#address">ƏLAQƏ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div id="milanCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://i2-prod.mirror.co.uk/incoming/article9916698.ece/ALTERNATES/s1200/Paolo-Maldini-lifting-the-Champions-League-trophy-in-2007.jpg" class="d-block w-100">
+                    <div class="carousel-caption">
+                        <h1 class="display-3 fw-bold">ŞANLI TARİX: 2007</h1>
+                        <p class="lead">Atinada yazılan möhtəşəm dastan. 7-ci Avropa Kuboku.</p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="san.jpg" class="d-block w-100">
+                    <div class="carousel-caption">
+                        <h1 class="display-3 fw-bold">SAN SIRO RUHU</h1>
+                        <p class="lead">Futbolun La Skalası. Dünyanın ən möhtəşəm stadionu.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#milanCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#milanCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <section id="legends" class="container section-padding">
+        <h2 class="section-title">2007 Əfsanəvi Heyət</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card milan-card position-relative">
+                    <span class="player-badge">BALON D'OR</span>
+                    <img src="ka.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="fw-bold">RICARDO KAKÁ</h5>
+                        <p class="small text-muted">Hücumçu Yarımmüdafiəçi</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card milan-card position-relative">
+                    <span class="player-badge">KAPİTAN</span>
+                    <img src="mal.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="fw-bold">PAOLO MALDINI</h5>
+                        <p class="small text-muted">Müdafiənin Simvolu</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card milan-card position-relative">
+                    <span class="player-badge">DÖYÜŞÇÜ</span>
+                    <img src="gat.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="fw-bold">G. GATTUSO</h5>
+                        <p class="small text-muted">Dayaq Yarımmüdafiəçi</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card milan-card position-relative">
+                    <span class="player-badge">QOL MAŞINI</span>
+                    <img src="shevo.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="fw-bold">A. SHEVCHENKO</h5>
+                        <p class="small text-muted">Baş Hücumçu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="bg-light section-padding">
+        <div class="container">
+            <h2 class="section-title">İndiki Heyət & Direktor</h2>
+            <div class="row align-items-center mb-5 coach-box mx-0">
+                <div class="col-md-4 text-center">
+                    <img src="pa.jpg" class="img-fluid bg-white rounded-circle p-2 border border-danger border-3" width="240">
+                </div>
+                <div class="col-md-8">
+                    <h3 class="text-danger">PAULO FONSECA</h3>
+                    <p class="lead">Texnik Direktor (Head Coach)</p>
+                    <p>Milanın yeni erasının rəhbəri, hücum futbolunun tərəfdarı.</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center p-3 milan-card">
+                        <img src="mike.jpg" class="img-fluid">
+                        <h6 class="mt-2 fw-bold">MIKE MAIGNAN</h6>
+                        <span class="badge bg-danger">GK</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center p-3 milan-card">
+                        <img src="theo.jpg" class="img-fluid">
+                        <h6 class="mt-2 fw-bold">THEO HERNANDEZ</h6>
+                        <span class="badge bg-danger">LB</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center p-3 milan-card">
+                        <img src="rafa.jpg" class="img-fluid">
+                        <h6 class="mt-2 fw-bold">RAFAEL LEÃO</h6>
+                        <span class="badge bg-danger">LW</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm text-center p-3 milan-card">
+                        <img src="moro.jpg" class="img-fluid">
+                        <h6 class="mt-2 fw-bold">ALVARO MORATA</h6>
+                        <span class="badge bg-danger">ST</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="address" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Rəsmi Ünvanımız</h2>
+            <div class="row g-0 shadow-lg">
+                <div class="col-md-5">
+                    <div class="contact-box">
+                        <h3 class="text-danger mb-4">CASA MILAN</h3>
+                        <p><i class="fas fa-map-marker-alt text-danger me-2"></i> <strong>Ünvan:</strong> Via Aldo Rossi, 8, 20149 Milano MI, Italy</p>
+                        <p><i class="fas fa-phone text-danger me-2"></i> <strong>Telefon:</strong> 994 50 000 00 00</p>
+                        <p><i class="fas fa-envelope text-danger me-2"></i> <strong>Email:</strong> tickets@acmilan.com</p>
+                        <p><i class="fas fa-clock text-danger me-2"></i> <strong>İş saatları:</strong> 10:00 - 19:00 (Hər gün)</p>
+                        
+                        <hr class="bg-secondary my-4">
+                        
+                        <h5>ƏLAQƏ:</h5>
+                        <div class="d-flex">
+                            <a href="https://www.facebook.com/profile.php?id=61556173771902" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/uchihaa_klan/?hl=en" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/@Ayhan_Edit10" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.whatsapp.com/" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2797.191905675626!2d9.14678555681943!3d45.48608014846317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c10942a7141b%3A0xb1b00e7698494b76!2sVia%20Aldo%20Rossi%2C%208%2C%2020149%20Milano%20MI%2C%20%C4%B0taliya!5e0!3m2!1saz!2saz!4v1771927070610!5m2!1saz!2saz" referrerpolicy="no-referrer-when-downgrade" width="800" height="450" style="border:0;"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" width="60" class="mb-3">
+            <h4 class="text-white">MILAN FC</h4>
+            <p>© 2026 AC Milan Fans - Mr.Ayhan</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
