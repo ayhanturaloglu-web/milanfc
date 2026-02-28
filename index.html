@@ -22,6 +22,7 @@
             background-color: var(--milan-white);
             color: var(--milan-black);
             scroll-behavior: smooth;
+            overflow-x: hidden; /* Üfüqi sürüşmənin qarşısını tam almaq üçün */
         }
 
         h1, h2, h3, h4, .nav-link {
@@ -53,7 +54,7 @@
             font-weight: bold;
         }
 
-        
+        /* CAROUSEL */
         .carousel-item { height: 75vh; min-height: 450px; }
         .carousel-item img {
             object-fit: cover;
@@ -69,7 +70,6 @@
             bottom: 20%;
         }
 
-
         .section-padding { padding: 80px 0; }
         .section-title {
             font-size: 2.5rem;
@@ -79,13 +79,14 @@
             padding-bottom: 10px;
         }
 
-        
+        /* CARDS */
         .milan-card {
             border: none;
             border-radius: 0;
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
             transition: 0.4s;
             background: #fff;
+            height: 100%;
         }
         .milan-card:hover {
             transform: translateY(-10px);
@@ -107,38 +108,39 @@
             object-position: top center;
         }
 
-       
-        .accordion-button:not(.collapsed) {
-            background-color: var(--milan-red);
-            color: white;
-        }
-
-      
+        /* CONTACT & MAP */
         .contact-box {
             background: var(--milan-black);
             color: white;
             padding: 40px;
             height: 100%;
         }
-        .map-container {
+        .map-responsive {
             height: 100%;
             min-height: 450px;
             width: 100%;
-            filter: grayscale(100%) invert(90%) contrast(90%);
+        }
+        .map-responsive iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            border: 0;
+            /* grayscale filter istəsən bura əlavə edə bilərsən */
         }
 
-      
+        /* SOCIALS */
         .social-link {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             background: var(--milan-red);
             color: white;
             border-radius: 50%;
-            margin: 10px;
-            font-size: 1.5rem;
+            margin-right: 10px;
+            margin-top: 10px;
+            font-size: 1.2rem;
             transition: 0.3s;
             text-decoration: none;
         }
@@ -154,6 +156,13 @@
             padding: 40px 0;
             border-top: 1px solid #333;
         }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .section-title { font-size: 1.8rem; }
+            .carousel-item { height: 50vh; }
+            .contact-box { padding: 30px 20px; }
+        }
     </style>
 </head>
 <body>
@@ -162,7 +171,7 @@
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="#">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" alt="Milan Logo" width="50">
-                <span class="ms-3 fs-3 fw-bold">AC MILAN <span class="text-danger">FAN</span></span>
+                <span class="ms-3 fs-4 fw-bold">AC MILAN <span class="text-danger">FAN</span></span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -171,7 +180,7 @@
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#home">Ana Səhifə</a></li>
                     <li class="nav-item"><a class="nav-link" href="#legends">Efsanələr</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#team">İlk 11</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Heyət</a></li>
                     <li class="nav-item"><a class="nav-link" href="#address">Ünvan</a></li>
                     <li class="nav-item"><a class="nav-link btn-milan ms-lg-3" href="#address">ƏLAQƏ</a></li>
                 </ul>
@@ -185,14 +194,14 @@
                 <div class="carousel-item active">
                     <img src="https://i2-prod.mirror.co.uk/incoming/article9916698.ece/ALTERNATES/s1200/Paolo-Maldini-lifting-the-Champions-League-trophy-in-2007.jpg" class="d-block w-100">
                     <div class="carousel-caption">
-                        <h1 class="display-3 fw-bold">ŞANLI TARİX: 2007</h1>
+                        <h1 class="display-4 fw-bold">ŞANLI TARİX: 2007</h1>
                         <p class="lead">Atinada yazılan möhtəşəm dastan. 7-ci Avropa Kuboku.</p>
                     </div>
                 </div>
                 <div class="carousel-item">
-                    <img src="san.jpg" class="d-block w-100">
+                    <img src="san.jpg" class="d-block w-100" alt="San Siro">
                     <div class="carousel-caption">
-                        <h1 class="display-3 fw-bold">SAN SIRO RUHU</h1>
+                        <h1 class="display-4 fw-bold">SAN SIRO RUHU</h1>
                         <p class="lead">Futbolun La Skalası. Dünyanın ən möhtəşəm stadionu.</p>
                     </div>
                 </div>
@@ -209,40 +218,40 @@
     <section id="legends" class="container section-padding">
         <h2 class="section-title">2007 Əfsanəvi Heyət</h2>
         <div class="row g-4">
-            <div class="col-md-3">
+            <div class="col-md-3 col-sm-6">
                 <div class="card milan-card position-relative">
                     <span class="player-badge">BALON D'OR</span>
-                    <img src="ka.jpg" class="card-img-top">
+                    <img src="ka.jpg" class="card-img-top" alt="Kaka">
                     <div class="card-body">
                         <h5 class="fw-bold">RICARDO KAKÁ</h5>
                         <p class="small text-muted">Hücumçu Yarımmüdafiəçi</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 col-sm-6">
                 <div class="card milan-card position-relative">
                     <span class="player-badge">KAPİTAN</span>
-                    <img src="mal.jpg" class="card-img-top">
+                    <img src="mal.jpg" class="card-img-top" alt="Maldini">
                     <div class="card-body">
                         <h5 class="fw-bold">PAOLO MALDINI</h5>
                         <p class="small text-muted">Müdafiənin Simvolu</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 col-sm-6">
                 <div class="card milan-card position-relative">
                     <span class="player-badge">DÖYÜŞÇÜ</span>
-                    <img src="gat.jpg" class="card-img-top">
+                    <img src="gat.jpg" class="card-img-top" alt="Gattuso">
                     <div class="card-body">
                         <h5 class="fw-bold">G. GATTUSO</h5>
                         <p class="small text-muted">Dayaq Yarımmüdafiəçi</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 col-sm-6">
                 <div class="card milan-card position-relative">
                     <span class="player-badge">QOL MAŞINI</span>
-                    <img src="shevo.jpg" class="card-img-top">
+                    <img src="shevo.jpg" class="card-img-top" alt="Shevchenko">
                     <div class="card-body">
                         <h5 class="fw-bold">A. SHEVCHENKO</h5>
                         <p class="small text-muted">Baş Hücumçu</p>
@@ -255,43 +264,44 @@
     <section id="team" class="bg-light section-padding">
         <div class="container">
             <h2 class="section-title">İndiki Heyət & Direktor</h2>
-            <div class="row align-items-center mb-5 coach-box mx-0">
-                <div class="col-md-4 text-center">
-                    <img src="pa.jpg" class="img-fluid bg-white rounded-circle p-2 border border-danger border-3" width="240">
+            <div class="row align-items-center mb-5 coach-box p-4 bg-white shadow-sm">
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <img src="pa.jpg" class="img-fluid rounded-circle border border-danger border-3 p-1" width="200" alt="Fonseca">
                 </div>
                 <div class="col-md-8">
                     <h3 class="text-danger">PAULO FONSECA</h3>
-                    <p class="lead">Texnik Direktor (Head Coach)</p>
-                    <p>Milanın yeni erasının rəhbəri, hücum futbolunun tərəfdarı.</p>
+                    <p class="lead mb-1">Texnik Direktor (Head Coach)</p>
+                    <p class="text-muted">Milanın yeni erasının rəhbəri, hücum futbolunun tərəfdarı.</p>
                 </div>
             </div>
+            
             <div class="row g-3">
-                <div class="col-md-3">
+                <div class="col-6 col-md-3">
                     <div class="card border-0 shadow-sm text-center p-3 milan-card">
-                        <img src="mike.jpg" class="img-fluid">
-                        <h6 class="mt-2 fw-bold">MIKE MAIGNAN</h6>
-                        <span class="badge bg-danger">GK</span>
+                        <img src="mike.jpg" class="img-fluid rounded" alt="Maignan">
+                        <h6 class="mt-2 fw-bold mb-1">MIKE MAIGNAN</h6>
+                        <span class="badge bg-danger w-50 mx-auto">GK</span>
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-3">
                     <div class="card border-0 shadow-sm text-center p-3 milan-card">
-                        <img src="theo.jpg" class="img-fluid">
-                        <h6 class="mt-2 fw-bold">THEO HERNANDEZ</h6>
-                        <span class="badge bg-danger">LB</span>
+                        <img src="theo.jpg" class="img-fluid rounded" alt="Theo">
+                        <h6 class="mt-2 fw-bold mb-1">THEO HERNANDEZ</h6>
+                        <span class="badge bg-danger w-50 mx-auto">LB</span>
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-3">
                     <div class="card border-0 shadow-sm text-center p-3 milan-card">
-                        <img src="rafa.jpg" class="img-fluid">
-                        <h6 class="mt-2 fw-bold">RAFAEL LEÃO</h6>
-                        <span class="badge bg-danger">LW</span>
+                        <img src="rafa.jpg" class="img-fluid rounded" alt="Leao">
+                        <h6 class="mt-2 fw-bold mb-1">RAFAEL LEÃO</h6>
+                        <span class="badge bg-danger w-50 mx-auto">LW</span>
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-6 col-md-3">
                     <div class="card border-0 shadow-sm text-center p-3 milan-card">
-                        <img src="moro.jpg" class="img-fluid">
-                        <h6 class="mt-2 fw-bold">ALVARO MORATA</h6>
-                        <span class="badge bg-danger">ST</span>
+                        <img src="moro.jpg" class="img-fluid rounded" alt="Morata">
+                        <h6 class="mt-2 fw-bold mb-1">ALVARO MORATA</h6>
+                        <span class="badge bg-danger w-50 mx-auto">ST</span>
                     </div>
                 </div>
             </div>
@@ -301,28 +311,30 @@
     <section id="address" class="section-padding">
         <div class="container">
             <h2 class="section-title">Rəsmi Ünvanımız</h2>
-            <div class="row g-0 shadow-lg">
+            <div class="row g-0 shadow-lg overflow-hidden" style="border-radius: 15px;">
                 <div class="col-md-5">
                     <div class="contact-box">
                         <h3 class="text-danger mb-4">CASA MILAN</h3>
                         <p><i class="fas fa-map-marker-alt text-danger me-2"></i> <strong>Ünvan:</strong> Via Aldo Rossi, 8, 20149 Milano MI, Italy</p>
-                        <p><i class="fas fa-phone text-danger me-2"></i> <strong>Telefon:</strong> 994 50 000 00 00</p>
+                        <p><i class="fas fa-phone text-danger me-2"></i> <strong>Telefon:</strong> +39 02 62281</p>
                         <p><i class="fas fa-envelope text-danger me-2"></i> <strong>Email:</strong> tickets@acmilan.com</p>
-                        <p><i class="fas fa-clock text-danger me-2"></i> <strong>İş saatları:</strong> 10:00 - 19:00 (Hər gün)</p>
+                        <p><i class="fas fa-clock text-danger me-2"></i> <strong>İş saatları:</strong> 10:00 - 19:00</p>
                         
                         <hr class="bg-secondary my-4">
                         
-                        <h5>ƏLAQƏ:</h5>
-                        <div class="d-flex">
-                            <a href="https://www.facebook.com/profile.php?id=61556173771902" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                            <a href="https://www.instagram.com/uchihaa_klan/?hl=en" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
-                            <a href="https://www.youtube.com/@Ayhan_Edit10" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
-                            <a href="https://www.whatsapp.com/" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <h5>BİZİ İZLƏYİN:</h5>
+                        <div class="d-flex flex-wrap">
+                            <a href="https://www.facebook.com/ACMilan" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/acmilan" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/acmilan" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-2">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2797.191905675626!2d9.14678555681943!3d45.48608014846317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c10942a7141b%3A0xb1b00e7698494b76!2sVia%20Aldo%20Rossi%2C%208%2C%2020149%20Milano%20MI%2C%20%C4%B0taliya!5e0!3m2!1saz!2saz!4v1771927070610!5m2!1saz!2saz" referrerpolicy="no-referrer-when-downgrade"  width="750" height="450" style="border:0;"></iframe>
+                <div class="col-md-7">
+                    <div class="map-responsive">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2797.588911056378!2d9.121421076992835!3d45.47808443251122!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c193fa23f19d%3A0x9c7d30c7aeff312!2sSan%20Siro%20Stadium!5e0!3m2!1sen!2saz!4v1772278353841!5m2!1sen!2saz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
                 </div>
             </div>
         </div>
@@ -330,9 +342,10 @@
 
     <footer>
         <div class="container text-center">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" width="60" class="mb-3">
-            <h4 class="text-white">MILAN FC</h4>
-            <p>© 2026 AC Milan Fans - Mr.Ayhan</p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" width="60" class="mb-3" alt="Milan Logo">
+            <h4 class="text-white">AC MILAN</h4>
+            <p class="mb-0">© 2026 AC Milan Fans - Mr.Ayhan</p>
+            <small>Bu sayt azarkeşlər üçün hazırlanmışdır.</small>
         </div>
     </footer>
 
